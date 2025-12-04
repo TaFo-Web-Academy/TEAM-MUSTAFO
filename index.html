@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Mustafo | Трансформация IT Решений</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        .hidden { display: none !important; }
+
+        /* =========================================
+           VERSION 1: BEFORE (Скучный HTML)
+           ========================================= */
+        #before-view {
+            background-color: white;
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        #before-view h1 { font-size: 2em; margin-bottom: 0.67em; font-weight: bold; }
+        #before-view h2 { font-size: 1.5em; margin: 0.83em 0; font-weight: bold; }
+        #before-view ul { list-style-type: disc; margin-left: 40px; }
+        #before-view a { color: #0000EE; text-decoration: underline; cursor: pointer; }
+        #before-view table { border-collapse: separate; border-spacing: 2px; }
+
+        /* =========================================
+           VERSION 2: AFTER (Ultra Premium - ТОЛЬКО ТЕМНАЯ)
+           ========================================= */
+        
+        :root {
+    --primary: #00ffff;
+    --secondary: #ff00bf;
+    --accent: #00ff88;
+    --bg-color: #0a0a1f;
+    --text-color: #ffffff;
+    --glass: rgba(0, 255, 255, 0.05);
+    --border: rgba(0, 255, 255, 0.2);
+    --card-shadow: rgba(0,0,0,0.8);
+}
+
+        /* Light Theme */
+        .light-theme {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --glass: rgba(139, 111, 71, 0.08);
+            --border: rgba(139, 111, 71, 0.3);
+            --card-shadow: rgba(139, 111, 71, 0.2);
+        }
+
+        #after-view {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            opacity: 0;
+            transition: opacity 1s ease, background-color 0.6s ease, color 0.6s ease;
+        }
+
+        #after-view.active {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+
+        /* Three.js Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--bg-color) 90%);
+            z-index: 1;
+            pointer-events: none;
+            transition: background 0.6s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            animation: slideDown 1s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            animation: spin 10s linear infinite;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cursor-blink { animation: blink 0.7s infinite; }
+
+        .btn-glow {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            border-radius: 5px;
+            z-index: 10;
+        }
+
+        .btn-glow:hover {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* Services Section */
+        .section-padding { padding: 100px 0; }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--secondary), transparent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            perspective: 2000px;
+        }
+
+        /* Staggered Animation on Load */
+        .service-card {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(212, 165, 116, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent), var(--primary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card h3 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card p {
+            color: var(--text-color);
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) rotateX(10deg) scale(1.05);
+            box-shadow: 0 30px 60px var(--card-shadow), 0 0 50px rgba(212, 165, 116, 0.3);
+            border-color: var(--secondary);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            animation: shimmer 2s infinite;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover h3,
+        .service-card:hover p {
+            transform: translateZ(30px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+        }
+
+        .service-card:hover .service-icon { 
+            transform: scale(1.3) rotateY(360deg) translateZ(40px);
+            filter: drop-shadow(0 0 20px var(--secondary));
+            color: var(--accent);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 80px 0;
+            background: linear-gradient(to right, rgba(139, 111, 71, 0.1), rgba(212, 165, 116, 0.1));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 50px;
+        }
+
+        .stat-item { 
+            text-align: center; 
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.1);
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover .stat-number {
+            transform: scale(1.2);
+            text-shadow: 0 0 30px var(--secondary);
+        }
+
+        .stat-label {
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Cursor */
+        #cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
+            mix-blend-mode: difference;
+        }
+        
+        #cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Animations */
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 165, 116, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 165, 116, 0.6); }
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stats-container { flex-direction: column; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VERSION 1: BEFORE -->
+    <div id="before-view">
+        <center>
+            <h1>Team Mustafo</h1>
+            <p>IT Решения и Разработка</p>
+            <hr width="50%">
+        </center>
+        <h3>О нас</h3>
+        <p>Мы компания Team Mustafo. Мы делаем сайты и программы. Мы работаем уже более 3 лет.</p>
+        <h3>Наши услуги:</h3>
+        <ul>
+            <li>Веб-разработка</li>
+            <li>Telegram боты</li>
+            <li>AI Решения</li>
+            <li>UI/UX Дизайн</li>
+            <li>SMM Продвижение</li>
+        </ul>
+        <h3>Статистика:</h3>
+        <table border="1" cellpadding="10">
+            <tr><td>650+ Проектов</td><td>530+ Клиентов</td><td>3+ Года опыта</td></tr>
+        </table>
+        <br>
+        <p><a href="#" onclick="showAfter(); return false;">Нажмите здесь чтобы увидеть новый дизайн</a></p>
+    </div>
+
+    <!-- VERSION 2: AFTER -->
+    <div id="after-view" class="hidden">
+        
+        <canvas id="bg-canvas"></canvas>
+        <div class="overlay"></div>
+        <div id="cursor-follower"></div>
+        <div id="cursor-dot"></div>
+
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fa-solid fa-cube"></i> TEAM MUSTAFO</div>
+                <div class="nav-links">
+                    <a href="#services">Услуги</a>
+                    <a href="#stats">Опыт</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <header class="hero">
+                <h1>Мы Создаем <br><span class="gradient-text" id="typewriter"></span><span class="cursor-blink">|</span></h1>
+                <p>Премиальные цифровые решения. От идеи до глобального запуска.</p>
+                <button class="btn-glow">Начать проект</button>
+            </header>
+
+            <!-- Services Section -->
+            <section id="services" class="section-padding fade-in-section">
+                <h2 class="section-title">Наши Услуги</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fa-solid fa-code service-icon"></i>
+                        <h3>Веб-разработка</h3>
+                        <p>Высокопроизводительные сайты и приложения с использованием новейших технологий.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-brands fa-telegram service-icon"></i>
+                        <h3>Telegram Боты</h3>
+                        <p>Автоматизация бизнеса через умных ботов. Интеграции, платежи, поддержка.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-brain service-icon"></i>
+                        <h3>AI Решения</h3>
+                        <p>Внедрение искусственного интеллекта и нейросетей в ваши бизнес-процессы.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-palette service-icon"></i>
+                        <h3>UI/UX Дизайн</h3>
+                        <p>Дизайн, который продает. Интуитивные интерфейсы и потрясающая эстетика.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-hashtag service-icon"></i>
+                        <h3>SMM Маркетинг</h3>
+                        <p>Стратегическое продвижение в соцсетях для взрывного роста вашего бренда.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats" class="stats-container fade-in-section">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="650">0</span>
+                    <span class="stat-label">Проектов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="530">0</span>
+                    <span class="stat-label">Клиентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Года Опыта</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="5">0</span>
+                    <span class="stat-label">Рейтинг</span>
+                </div>
+            </section>
+
+            <footer class="fade-in-section" id="contact">
+                <h2>Готовы к трансформации?</h2>
+                <p>Team Mustafo IT Solutions &copy; 2024</p>
+                <div style="margin-top: 20px; font-size: 1.5rem;">
+                    <i class="fa-brands fa-instagram" style="margin: 0 10px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-telegram" style="margin: 0 10px; cursor: pointer;"></i>
+                    <i class="fa-brands fa-linkedin" style="margin: 0 10px; cursor: pointer;"></i>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // SHOW AFTER VIEW
+        // =========================================
+        function showAfter() {
+            const beforeView = document.getElementById('before-view');
+            const afterView = document.getElementById('after-view');
+            
+            beforeView.classList.add('hidden');
+            afterView.classList.remove('hidden');
+            setTimeout(() => afterView.classList.add('active'), 50);
+            
+            initAfterEffects();
+        }
+
+        // =========================================
+        // EFFECTS & THREE.JS
+        // =========================================
+        let threeInitialized = false;
+        let particlesMesh, ring1, ring2, ring3, sphere, core;
+
+        function initAfterEffects() {
+            if (threeInitialized) return;
+            threeInitialized = true;
+
+            initThreeJS();
+            initTypewriter();
+            initObserver();
+            initCursor();
+            initScrollTheme();
+        }
+
+        // --- Three.js ---
+        function initThreeJS() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+
+            // Central Wireframe Sphere
+            const sphereGeo = new THREE.IcosahedronGeometry(9, 2);
+            const sphereMat = new THREE.MeshBasicMaterial({ 
+                color: 0x8B6F47, 
+                wireframe: true, 
+                transparent: true, 
+                opacity: 0.3 
+            });
+            sphere = new THREE.Mesh(sphereGeo, sphereMat);
+            scene.add(sphere);
+
+            // Add glowing core inside sphere
+            const coreGeo = new THREE.SphereGeometry(4, 32, 32);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0xFF8C42,
+                transparent: true,
+                opacity: 0.2
+            });
+            const core = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(core);
+
+            // Particles
+            const particlesGeo = new THREE.BufferGeometry();
+            const particlesCount = 1200;
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorsArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i += 3) {
+                posArray[i] = (Math.random() - 0.5) * 80;
+                posArray[i + 1] = (Math.random() - 0.5) * 80;
+                posArray[i + 2] = (Math.random() - 0.5) * 80;
+                
+                // Random colors
+                const color = Math.random() > 0.5 ? 0xFF8C42 : 0xD4A574;
+                const colorObj = new THREE.Color(color);
+                colorsArray[i] = colorObj.r;
+                colorsArray[i + 1] = colorObj.g;
+                colorsArray[i + 2] = colorObj.b;
+            }
+            
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+            
+            const particlesMat = new THREE.PointsMaterial({
+                size: 0.12,
+                transparent: true,
+                opacity: 0.9,
+                vertexColors: true,
+                blending: THREE.AdditiveBlending
+            });
+            particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+            scene.add(particlesMesh);
+
+            // Orbital Rings
+            const ringGeo = new THREE.TorusGeometry(18, 0.15, 16, 100);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0xD4A574, transparent: true, opacity: 0.3 });
+            ring1 = new THREE.Mesh(ringGeo, ringMat);
+            ring2 = new THREE.Mesh(ringGeo, ringMat);
+            ring3 = new THREE.Mesh(ringGeo, ringMat);
+            
+            ring1.rotation.x = Math.PI / 2;
+            ring2.rotation.x = Math.PI / 1.5; ring2.rotation.y = Math.PI / 6;
+            ring3.rotation.x = Math.PI / 3;
+            scene.add(ring1, ring2, ring3);
+
+            camera.position.z = 30;
+
+            // Mouse Interaction
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX - window.innerWidth/2) * 0.001;
+                mouseY = (e.clientY - window.innerHeight/2) * 0.001;
+            });
+
+            // Animation Loop
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                // Sphere with dynamic rotation
+                sphere.rotation.y += 0.008;
+                sphere.rotation.x += 0.003;
+                const scale = 1 + Math.sin(elapsedTime * 1.5) * 0.08;
+                sphere.scale.set(scale, scale, scale);
+
+                // Core pulsing
+                if(core) {
+                    const coreScale = 1 + Math.sin(elapsedTime * 2) * 0.15;
+                    core.scale.set(coreScale, coreScale, coreScale);
+                    core.material.opacity = 0.2 + Math.sin(elapsedTime * 2) * 0.1;
+                }
+
+                // Particles with wave motion
+                particlesMesh.rotation.y = -elapsedTime * 0.08;
+                particlesMesh.rotation.x = Math.sin(elapsedTime * 0.3) * 0.2;
+                
+                // Individual particle animation
+                const positions = particlesMesh.geometry.attributes.position.array;
+                for(let i = 0; i < positions.length; i += 3) {
+                    positions[i + 1] += Math.sin(elapsedTime + i) * 0.01;
+                }
+                particlesMesh.geometry.attributes.position.needsUpdate = true;
+                
+                // Rings with different speeds
+                ring1.rotation.z += 0.003;
+                ring2.rotation.z -= 0.004;
+                ring3.rotation.z += 0.005;
+                
+                ring1.rotation.x += 0.001;
+                ring2.rotation.y += 0.001;
+
+                // Smooth Camera with parallax
+                camera.position.x += (mouseX * 10 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 10 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // --- Typewriter ---
+        function initTypewriter() {
+            const textElement = document.getElementById('typewriter');
+           const phrases = [
+    "Красивые Сайты",
+    "Telegram Ботов",
+    "AI на Максималках",
+    "Мощные Приложение"
+];
+
+            let phraseIndex = 0, charIndex = 0, isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = isDeleting ? 50 : 100;
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    isDeleting = true; typeSpeed = 2000;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; typeSpeed = 500;
+                }
+                setTimeout(type, typeSpeed);
+            }
+            type();
+        }
+
+        // --- Intersection Observer ---
+        function initObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        if(entry.target.id === 'stats') startCounters();
+                    }
+                });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        }
+
+        function startCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let current = 0;
+                const increment = target / 60;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current) + "+";
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target + "+";
+                    }
+                };
+                update();
+            });
+        }
+
+        // --- Custom Cursor ---
+        function initCursor() {
+            const follower = document.getElementById('cursor-follower');
+            const dot = document.getElementById('cursor-dot');
+            document.addEventListener('mousemove', (e) => {
+                dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+                setTimeout(() => { follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px'; }, 50);
+            });
+        }
+
+        // --- Theme Switch on Scroll ---
+        function initScrollTheme() {
+            window.addEventListener('scroll', () => {
+                const afterView = document.getElementById('after-view');
+                const heroHeight = window.innerHeight;
+                
+                if (window.scrollY > heroHeight * 0.5) {
+                    afterView.classList.add('light-theme');
+                    // Change 3D colors to light theme
+                    if(particlesMesh) {
+                        const colors = particlesMesh.geometry.attributes.color.array;
+                        for(let i = 0; i < colors.length; i += 3) {
+                            const darkGold = new THREE.Color(0x8B6F47);
+                            colors[i] = darkGold.r;
+                            colors[i + 1] = darkGold.g;
+                            colors[i + 2] = darkGold.b;
+                        }
+                        particlesMesh.geometry.attributes.color.needsUpdate = true;
+                    }
+                    if(ring1) {
+                        ring1.material.color.setHex(0x8B6F47);
+                        ring2.material.color.setHex(0x8B6F47);
+                        ring3.material.color.setHex(0x8B6F47);
+                    }
+                    if(sphere) sphere.material.color.setHex(0xD4A574);
+                    if(core) core.material.color.setHex(0x8B6F47);
+                } else {
+                    afterView.classList.remove('light-theme');
+                    // Revert to dark theme with color variety
+                    if(particlesMesh) {
+                        const colors = particlesMesh.geometry.attributes.color.array;
+                        for(let i = 0; i < colors.length; i += 3) {
+                            const color = Math.random() > 0.5 ? new THREE.Color(0xFF8C42) : new THREE.Color(0xD4A574);
+                            colors[i] = color.r;
+                            colors[i + 1] = color.g;
+                            colors[i + 2] = color.b;
+                        }
+                        particlesMesh.geometry.attributes.color.needsUpdate = true;
+                    }
+                    if(ring1) {
+                        ring1.material.color.setHex(0xD4A574);
+                        ring2.material.color.setHex(0xD4A574);
+                        ring3.material.color.setHex(0xD4A574);
+                    }
+                    if(sphere) sphere.material.color.setHex(0x8B6F47);
+                    if(core) core.material.color.setHex(0xFF8C42);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
